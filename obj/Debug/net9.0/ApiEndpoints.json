@@ -63,11 +63,9 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "MyWebApp.Users.User\u002BUserInfo",
-        "MediaTypes": [
-          "application/json"
-        ],
-        "StatusCode": 200
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 204
       }
     ],
     "EndpointName": "MyWebAppUsersUser\u002BRigistUser"

@@ -37,12 +37,16 @@ namespace MyWebApp.Users
         {
             public string PhoneNumber { get; set; }
             public string Password { get; set; }
+
         }
 
         public class UserDeleteInfo 
         {
             public string PhoneNumber { get; set; }
         }
+
+
+
         public class UserEndPoint : Endpoint<UserLoginInfo, UserInfo>
         {
             private readonly AppDBContext _dbContext;
@@ -65,6 +69,12 @@ namespace MyWebApp.Users
                 if (user == null)
                 {
                     //await SendNotFoundAsync(ct);
+                    //gpt 这里如果直接返回 NotFoundAsync，前端可能无法区分是电话号码不存在还是密码错误。可以考虑返回一个统一的错误消息，避免泄露过多信息。
+                    // 返回统一的错误消息，避免泄露具体是电话号码不存在还是密码错误
+                    //await Send.BadRequestAsync("Invalid phone number or password.", ct);
+                    await HttpContext.Response.WriteAsJsonAsync(new { code = "4300", message = "电话号码或密码错误" }, ct);
+                        return;
+                    //
                     await Send.NotFoundAsync(ct);
                     return;
                 }
@@ -91,7 +101,7 @@ namespace MyWebApp.Users
 
         }
 
-        public class RigistUser : Endpoint<UserInfo, UserInfo>
+        public class RigistUser : Endpoint<UserInfo>
         {
 
             private readonly AppDBContext _dbContext;

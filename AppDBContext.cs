@@ -23,6 +23,5 @@ namespace MyWebApp
             optionsBuilder.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 45)))
                 .EnableSensitiveDataLogging(); // 开发环境启用敏感数据日志，方便调试（生产环境关闭）
         }
-
     }
 }
